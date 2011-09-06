@@ -1,7 +1,5 @@
 This page was translated from Japanese. The original version is at http://sourceforge.jp/projects/felicalib/wiki/suica
 
-# Suica
-
 The following information is based on information from Dennosuke, and guisa's package (page3.nifty.com/slokar/pasori/gsuica).
 
 In general, Suica/ICOCA/PiTaPa/PASMO/TOICA are the same format.  Suica contains two service codes: entrance/exit records and history. The following explanation refers only to the history. The service code is 0x090f (In IruCa the system code changes to 0xde80, but the format is basically the same as those of Suica.)
