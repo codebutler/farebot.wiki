@@ -25,6 +25,8 @@ First bit | Last bit | Length | Field description
 92        | 95       | 4      | 16th digit of card number
 96        | 127      | 32     | Digits 7-15 inclusive of card number
 
+* _Opal Epoch_ is 1st Jan 1980 at 00:00.
+
 ## Card Number ##
 
 All card numbers start with `308522`.  Digits 7-15 of the card number are padded with zeros (bit 96-127), and then the 16th digit (bit 92-95) is appended to the end.
