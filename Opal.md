@@ -6,7 +6,7 @@ Opal cards are Mifare DESFire cards, with one application, `0x314553`.  All file
 
 This file is 16 bytes long (128 bits).
 
-The bytes in this file are reversed.  All offsets assume that you have already reversed the file in order to read it.
+The bytes in this file are reversed (ie: little endian).  All offsets assume that you have already reversed the file in order to read it.
 
 All fields described here are measured in bits, and the ranges are inclusive of the first and last bits.
 
