@@ -15,14 +15,14 @@ Offsets and lengths listed are measured in bits.
 Ranges listed do not include the end bit.
 
 Start | End | Length | Field description
-------|-----|--------|--------------------------------------
+------|-----|--------|-----------------------------------
 0     | 32  | 32     | Serial number
 32    | 36  | 4      | Serial number check digit
 36    | 37  | 1      | Card status, 1 if blocked
 37    | 53  | 16     | Transaction sequence number
 53    | 74  | 21     | Balance in cents
 74    | 89  | 15     | Last tap date: days since epoch
-89    | 100 | 11     | Last tap date: minutes since 00:00 (localtime)
+89    | 100 | 11     | Last tap time: minutes since 00:00
 100   | 103 | 3      | Mode of transport
 103   | 107 | 4      | Last tap usage type
 107   | 108 | 1      | Auto top-up enabled
@@ -36,6 +36,8 @@ followed by the check digit.
 
 ### Tap date/time
 The epoch is 1 January 1980 (1980-01-01).
+
+It is believed that tap dates and times are stored in local time (Australia/NSW).
 
 ### Modes of transport
 ID  | Description
