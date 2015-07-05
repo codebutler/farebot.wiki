@@ -9,13 +9,15 @@ All files are restricted except for file `0x7`, which is freely readable.
 The file is 16 bytes long.
 
 All multi-byte values are stored in little-endian, unless specified otherwise.
-It may be easier to read this data after reversing the bytes.
+For convenience, it is recommended to reverse the bytes in the file.
 
 Offsets and lengths listed are measured in bits.
 Ranges listed do not include the end bit.
 
+**Forward**:
+
 Start | End | Length | Field description
-------|-----|--------|-----------------------------------
+------|-----|--------|------------------------------------
 0     | 32  | 32     | Serial number
 32    | 36  | 4      | Serial number check digit
 36    | 37  | 1      | Card status, 1 if blocked
@@ -27,7 +29,24 @@ Start | End | Length | Field description
 103   | 107 | 4      | Last tap usage type
 107   | 108 | 1      | Auto top-up enabled
 108   | 116 | 4      | Weekly paid journey count
-116   | 128 | 16     | CRC checksum (big-endian!)
+116   | 128 | 16     | CRC16 checksum (big-endian!)
+
+**Reverse**:
+
+Start | End | Length | Field description
+------|-----|--------|------------------------------------
+0     | 16  | 16     | CRC16 checksum (bytes reversed)
+16    | 20  | 4      | Weekly paid journey count
+20    | 21  | 1      | Auto top-up enabled
+21    | 25  | 4      | Last tap usage type
+25    | 28  | 3      | Mode of transport
+28    | 39  | 11     | Last tap time: minutes since 00:00
+39    | 54  | 15     | Last tap date: days since epoch
+54    | 75  | 21     | Balance in cents (two's complement)
+75    | 91  | 16     | Transaction sequence number
+91    | 92  | 1      | Card status, 1 if blocked
+92    | 96  | 4      | Serial number check digit
+96    | 128 | 32     | Serial number
 
 ### Card number
 All card numbers start with the `OPAL_ISSUER_NUMBER` constant "308522".
