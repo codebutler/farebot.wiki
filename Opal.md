@@ -2,7 +2,7 @@ Opal is the public transport smartcard ticketing system in Sydney, Australia.
 The [official Android app](https://play.google.com/store/apps/details?id=au.com.opal.travel) can read these cards.
 
 Opal cards are MIFARE DESFire EV1 cards, with the application ID `0x314553`.
-All files are restricted except for file 0x7, which is freely readable.
+All files are restricted except for file `0x7`, which is freely readable.
 
 ## File `0x7` Format
 
@@ -19,8 +19,8 @@ Start | End | Length | Field description
 0     | 32  | 32     | Serial number
 32    | 36  | 4      | Serial number check digit
 36    | 37  | 1      | Card status, 1 if blocked
-37    | 53  | 16     | Number of transactions
-53    | 74  | 21     | Balance
+37    | 53  | 16     | Transaction sequence number
+53    | 74  | 21     | Balance in cents
 74    | 89  | 15     | Last tap date: days since epoch
 89    | 100 | 11     | Last tap date: minutes since 00:00 (localtime)
 100   | 103 | 3      | Mode of transport
