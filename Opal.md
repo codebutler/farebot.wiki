@@ -27,7 +27,7 @@ Start | End | Length | Field description
 103   | 107 | 4      | Last tap usage type
 107   | 108 | 1      | Auto top-up enabled
 108   | 116 | 4      | Weekly paid journey count
-116   | 128 | 16     | CRC checksum
+116   | 128 | 16     | CRC checksum (big-endian!)
 
 ### Card number
 All card numbers start with the `OPAL_ISSUER_NUMBER` constant "308522".
