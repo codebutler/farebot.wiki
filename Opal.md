@@ -1,54 +1,66 @@
-Opal is the largest of two smart-card ticketing systems in use in Sydney, Australia.  It is operated by Transport for NSW (the state government).  The [official Android application](https://play.google.com/store/apps/details?id=au.com.opal.travel) can read these cards.
+Opal is the public transport smartcard ticketing system in Sydney, Australia.
 
-Opal cards are Mifare DESFire cards, with one application, `0x314553`.  All files are locked with the exception of file `0x07`, which is freely readable.
+Opal cards are MIFARE DESFire EV1 cards, with the application ID `0x314553`.
+All files are restricted except for file 0x7, which is freely readable.
 
-## Data structure of 0x314553 / 0x07 ##
+## File `0x7` Format
 
-This file is 16 bytes long (128 bits).
+The file is 16 bytes long.
 
-The bytes in this file are reversed (ie: little endian).  All offsets assume that you have already reversed the file in order to read it.
+All multi-byte values are stored in little-endian.
+It may be easier to read this data after reversing the bytes.
 
-All fields described here are measured in bits, and the ranges are inclusive of the first and last bits.
+Offsets and lengths listed are measured in bits.
+Ranges listed do not include the end bit.
 
-First bit | Last bit | Length | Field description
---------- | -------- | ------ | -----------------
-0         | 15       | 16     | Data checksum
-16        | 19       | 4      | Number of times card has been used in week
-20        | 20       | 1      | Automatic recharge enabled
-21        | 24       | 4      | Last action type
-25        | 27       | 3      | Mode of transport
-28        | 28       | 11     | Last action: minutes since Opal Epoch
-39        | 53       | 15     | Last action: days since Opal Epoch
-54        | 74       | 21     | Card balance
-75        | 90       | 16     | Transaction number
-91        | 91       | 1      | Unknown; always 0
-92        | 95       | 4      | 16th digit of card number
-96        | 127      | 32     | Digits 7-15 inclusive of card number
+Start | End | Length | Field description
+------|-----|--------|--------------------------------------
+0     | 32  | 32     | Serial number
+32    | 36  | 4      | Serial number check digit
+36    | 37  | 1      | Card status, 1 if blocked
+37    | 53  | 16     | Number of transactions
+53    | 74  | 21     | Balance
+74    | 89  | 15     | Last tap date: days since epoch
+89    | 100 | 11     | Last tap date: minutes since 00:00 (localtime)
+100   | 103 | 3      | Mode of transport
+103   | 107 | 4      | Last tap usage type
+107   | 108 | 1      | Auto top-up enabled
+108   | 116 | 4      | Weekly paid journey count
+116   | 128 | 16     | CRC checksum
 
-* _Opal Epoch_ is 1st Jan 1980 at 00:00.
+### Card number
+All card numbers start with the `OPAL_ISSUER_NUMBER` constant "308522".
+This is then concatenated with the serial number zero-padded to 9 digits,
+followed by the check digit.
 
-## Card Number ##
+### Tap date/time
+The epoch is 1 January 1980 (1980-01-01).
 
-All card numbers start with `308522`.  Digits 7-15 of the card number are padded with zeros (bit 96-127), and then the 16th digit (bit 92-95) is appended to the end.
+### Modes of transport
+ID  | Description
+----|------------
+0   | Rail
+1   | Ferry
+2   | Bus
+3-7 | (reserved)
 
-It is not possible to read the security code (extra four digits after the card number) from this record.
+### Usage types
+ID | Description
+---|------------
+ 0 | Card has not been used
+ 1 | Tap on: new journey
+ 2 | Tap on: intra-modal transfer
+ 3 | Tap on: inter-modal transfer
+ 4 | Tap on: new journey at Circular Quay (ferry)
+ 5 | Tap on: intra-modal ferry transfer at Circular Quay
+ 6 | Tap on: inter-modal ferry transfer at Circular Quay
+ 7 | Tap off: distance based fare
+ 8 | Tap off: flat-fare
+ 9 | Tap off: autocompleted journey(!?)
+10 | Tap off: end of trip without start(!?)
+11 | Tap on reversal
+12 | Unsuccessful tap (tap off)
+13 | (reserved)
+14 | (undefined)
 
-## Usage types ##
-
-ID   | Description
----- | -----------
-0x01 | New journey in progress
-0x04 | Manly Ferry journey
-0x07 | Journey completed
-0x08 | Journey completed
-0x0b | Tap-on reversal
-
-* _Manly Ferry_ does not have a tap-off point, and you are immediately charged the full value of the fare on entering the boarding area.
-
-## Modes of transport ##
-
-ID   | Description
----- | -----------
-0x00 | Rail (heavy)
-0x01 | Ferry and Light Rail
-0x02 | Bus
+Intra-modal ferry transfers can only occur at Circular Quay.
