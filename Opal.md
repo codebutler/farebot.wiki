@@ -8,7 +8,7 @@ All files are restricted except for file `0x7`, which is freely readable.
 
 The file is 16 bytes long.
 
-All multi-byte values are stored in little-endian.
+All multi-byte values are stored in little-endian, unless specified otherwise.
 It may be easier to read this data after reversing the bytes.
 
 Offsets and lengths listed are measured in bits.
