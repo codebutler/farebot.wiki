@@ -17,7 +17,7 @@ Ranges listed do not include the end bit.
 **Forward**:
 
 Start | End | Length | Field description
-------|-----|--------|------------------------------------
+-----:|----:|-------:|------------------------------------
 0     | 32  | 32     | Serial number
 32    | 36  | 4      | Serial number check digit
 36    | 37  | 1      | Card status, 1 if blocked
@@ -28,8 +28,8 @@ Start | End | Length | Field description
 100   | 103 | 3      | Mode of transport
 103   | 107 | 4      | Last tap usage type
 107   | 108 | 1      | Auto top-up enabled
-108   | 116 | 4      | Weekly paid journey count
-116   | 128 | 16     | CRC16 checksum (big-endian!)
+108   | 112 | 4      | Weekly paid journey count
+112   | 128 | 16     | CRC16 checksum (big-endian!)
 
 **Reverse**:
 
@@ -68,7 +68,7 @@ ID  | Description
 
 ### Usage types
 ID | Description
----|------------
+--:|------------
  0 | Card has not been used
  1 | Tap on: new journey
  2 | Tap on: intra-modal transfer
