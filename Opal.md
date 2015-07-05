@@ -20,7 +20,7 @@ Start | End | Length | Field description
 32    | 36  | 4      | Serial number check digit
 36    | 37  | 1      | Card status, 1 if blocked
 37    | 53  | 16     | Transaction sequence number
-53    | 74  | 21     | Balance in cents (two's compliment)
+53    | 74  | 21     | Balance in cents (two's complement)
 74    | 89  | 15     | Last tap date: days since epoch
 89    | 100 | 11     | Last tap time: minutes since 00:00
 100   | 103 | 3      | Mode of transport
