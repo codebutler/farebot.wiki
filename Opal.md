@@ -64,6 +64,6 @@ ID | Description
 11 | Tap on reversal
 12 | Unsuccessful tap (tap off)
 13 | (reserved)
-14 | (undefined)
+14 | (reserved)
 
 Intra-modal ferry transfers can only occur at Circular Quay.
