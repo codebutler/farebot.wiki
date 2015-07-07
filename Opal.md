@@ -78,8 +78,8 @@ ID | Description
  6 | Tap on: inter-modal ferry transfer at Circular Quay
  7 | Tap off: distance based fare
  8 | Tap off: flat-fare
- 9 | Tap off: autocompleted journey(!?)
-10 | Tap off: end of trip without start(!?)
+ 9 | Tap off: autocompleted journey (failure to tap off)
+10 | Tap off: end of trip without start (failure to tap on)
 11 | Tap on reversal
 12 | Unsuccessful tap (tap off)
 13 | (reserved)
