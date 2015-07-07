@@ -62,7 +62,7 @@ It is believed that tap dates and times are stored in local time (Australia/NSW)
 ID  | Description
 ----|------------
 0   | Rail
-1   | Ferry
+1   | Ferry or Light Rail
 2   | Bus
 3-7 | (reserved)
 
