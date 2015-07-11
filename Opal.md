@@ -8,30 +8,11 @@ All files are restricted except for file `0x7`, which is freely readable.
 
 The file is 16 bytes long.
 
-All multi-byte values are stored in little-endian, unless specified otherwise.
-For convenience, it is recommended to reverse the bytes in the file.
+All multi-byte values are stored in little-endian on the card, unless specified otherwise.
 
-Offsets and lengths listed are measured in bits.
-Ranges listed do not include the end bit.
+For convenience, it is recommended to reverse the bytes in the file.  Farebot's bit-reading code is all big-endian.
 
-**Forward**:
-
-Start | End | Length | Field description
------:|----:|-------:|------------------------------------
-0     | 32  | 32     | Serial number
-32    | 36  | 4      | Serial number check digit
-36    | 37  | 1      | Card status, 1 if blocked
-37    | 53  | 16     | Transaction sequence number
-53    | 74  | 21     | Balance in cents (two's complement)
-74    | 89  | 15     | Last tap date: days since epoch
-89    | 100 | 11     | Last tap time: minutes since 00:00
-100   | 103 | 3      | Mode of transport
-103   | 107 | 4      | Last tap usage type
-107   | 108 | 1      | Auto top-up enabled
-108   | 112 | 4      | Weekly paid journey count
-112   | 128 | 16     | CRC16 checksum (big-endian!)
-
-**Reverse**:
+Offsets and lengths listed are measured in bits.  Ranges listed do not include the end bit.
 
 Start | End | Length | Field description
 -----:|----:|-------:|------------------------------------
@@ -49,9 +30,8 @@ Start | End | Length | Field description
 96    | 128 | 32     | Serial number
 
 ### Card number
-All card numbers start with the `OPAL_ISSUER_NUMBER` constant "308522".
-This is then concatenated with the serial number zero-padded to 9 digits,
-followed by the check digit.
+
+All card numbers start with "308522". This is then concatenated with the serial number zero-padded to 9 digits, followed by the check digit.
 
 ### Tap date/time
 The epoch is 1 January 1980 (1980-01-01).
@@ -71,18 +51,18 @@ ID | Description
 --:|------------
  0 | Card has not been used
  1 | Tap on: new journey
- 2 | Tap on: intra-modal transfer
- 3 | Tap on: inter-modal transfer
- 4 | Tap on: new journey at Circular Quay (ferry)
- 5 | Tap on: intra-modal ferry transfer at Circular Quay
- 6 | Tap on: inter-modal ferry transfer at Circular Quay
+ 2 | Tap on: transfer from same mode (intra-modal)
+ 3 | Tap on: transfer from different mode (inter-modal)
+ 4 | Tap on: [Manly-CQ ferry](https://en.wikipedia.org/wiki/Manly_ferry_services): new journey
+ 5 | Tap on: [Manly-CQ ferry](https://en.wikipedia.org/wiki/Manly_ferry_services): transfer from another ferry (intra-modal)
+ 6 | Tap on: [Manly-CQ ferry](https://en.wikipedia.org/wiki/Manly_ferry_services): transfer from bus / train (inter-modal)
  7 | Tap off: distance based fare
- 8 | Tap off: flat-fare
- 9 | Tap off: autocompleted journey (failure to tap off)
+ 8 | Tap off: flat-rate fare
+ 9 | Tap off: automatically completed journey (failure to tap off)
 10 | Tap off: end of trip without start (failure to tap on)
 11 | Tap off: tap on reversal
 12 | Unsuccessful tap
 13 | (reserved)
 14 | (reserved)
 
-Intra-modal ferry transfers can only occur at Circular Quay.
+[Intra-modal Ferry transfers can only occur at Circular Quay](https://www.opal.com.au/en/fares-and-benefits/60_minute_transfer/).
