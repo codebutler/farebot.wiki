@@ -12,7 +12,7 @@ All multi-byte values are stored in little-endian on the card, unless specified 
 
 For convenience, it is recommended to reverse the bytes in the file.  Farebot's bit-reading code is all big-endian.
 
-Offsets and lengths listed are measured in bits.  Ranges listed do not include the end bit.
+Offsets and lengths listed are measured in bits, and assume you have reversed the data.  Ranges listed do not include the end bit.
 
 Start | End | Length | Field description
 -----:|----:|-------:|------------------------------------
