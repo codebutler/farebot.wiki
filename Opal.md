@@ -51,11 +51,11 @@ ID | Description
 --:|------------
  0 | Card has not been used
  1 | Tap on: new journey
- 2 | Tap on: transfer from same mode (intra-modal)
- 3 | Tap on: transfer from different mode (inter-modal)
+ 2 | Tap on: transfer from same mode
+ 3 | Tap on: transfer from different mode
  4 | Tap on: [Manly-CQ ferry](https://en.wikipedia.org/wiki/Manly_ferry_services): new journey
- 5 | Tap on: [Manly-CQ ferry](https://en.wikipedia.org/wiki/Manly_ferry_services): transfer from another ferry (intra-modal)
- 6 | Tap on: [Manly-CQ ferry](https://en.wikipedia.org/wiki/Manly_ferry_services): transfer from bus / train (inter-modal)
+ 5 | Tap on: Manly-CQ ferry: transfer from another ferry <sup>1</sup>
+ 6 | Tap on: Manly-CQ ferry: transfer from different mode
  7 | Tap off: distance based fare
  8 | Tap off: flat-rate fare
  9 | Tap off: automatically completed journey (failure to tap off)
@@ -65,4 +65,4 @@ ID | Description
 13 | (reserved)
 14 | (reserved)
 
-[Intra-modal Ferry transfers can only occur at Circular Quay](https://www.opal.com.au/en/fares-and-benefits/60_minute_transfer/).
+<sup>1</sup> [Transfers](https://www.opal.com.au/en/fares-and-benefits/60_minute_transfer/) between ferries can only occur at Circular Quay.
