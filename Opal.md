@@ -10,9 +10,11 @@ The file is 16 bytes long.
 
 All multi-byte values are stored in little-endian on the card, unless specified otherwise.
 
-For convenience, it is recommended to reverse the bytes in the file.  Farebot's bit-reading code is all big-endian.
+The data is essentially a 128-bit integer, stored in little-endian.
+As values are not byte-aligned, reading the data as a bitstream is difficult without reversing the bytes.
 
-Offsets and lengths listed are measured in bits, and assume you have reversed the data.  Ranges listed do not include the end bit.
+Offsets and lengths listed are measured in bits, and assume you have reversed the data.
+Ranges listed do not include the end bit.
 
 Start | End | Length | Field description
 -----:|----:|-------:|------------------------------------
