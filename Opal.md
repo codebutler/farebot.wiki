@@ -18,7 +18,7 @@ Ranges listed do not include the end bit.
 
 Start | End | Length | Field description
 -----:|----:|-------:|------------------------------------
-0     | 16  | 16     | CRC16 checksum (bytes reversed)
+0     | 16  | 16     | CRC16 checksum
 16    | 20  | 4      | Weekly paid journey count
 20    | 21  | 1      | Auto top-up enabled
 21    | 25  | 4      | Last tap usage type
@@ -68,3 +68,8 @@ ID | Description
 14 | (reserved)
 
 <sup>1</sup> [Transfers](https://www.opal.com.au/en/fares-and-benefits/60_minute_transfer/) between ferries can only occur at Circular Quay.
+
+### CRC16 checksum
+
+The CRC16 checksum is a checksum of the *original* data (without the checksum).
+It is stored in big-endian on the card, and is hence little-endian once read in reversed.
