@@ -28,20 +28,5 @@ See also: [List of smart cards (Wikipedia)](https://en.wikipedia.org/wiki/List_o
 
 # Oceania
 ## Australia
-* [[Go card|Go (SEQ)]] (South-east QLD)
-* [[Greencard]] (TAS)
-* [[Manly Fast Ferry]] (Sydney, NSW)
-* [[Metrocard|Metrocard (Adelaide)]] (Adelaide, SA)
-* [[Myki]] (VIC)
-* [[MyWay]] (ACT)
-* [[Opal]] (Sydney, NSW)
-* [[SmartRider]] (Perth, WA)
+* [[Opal]] (Sydney, NSW)  Not supported by this version of Farebot.
 
-## New Zealand
-* [[AT HOP]] (Auckland)
-* [[BUSIT]] (Hamilton)
-* [[GO Card|Go (Otago)]] (Otago)
-* [[GoRider]] (Hutt Valley)
-* [[Metrocard|Metrocard (Christchurch)]] (Christchurch)
-* [[Snapper]] (Wellington)
-* [[Travelcard|Travelcard (Wellington)]] (Greater Wellington)
