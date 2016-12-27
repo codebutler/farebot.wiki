@@ -1,6 +1,6 @@
 Welcome to the farebot wiki!  This contains information about smart card formats.  This is *not* a list of supported formats.
 
-Please note that less cards are supported by this version of Farebot, and this version [is unmaintained](https://github.com/codebutler). More cards and documentation is being maintained on [micolous fork](https://github.com/micolous/farebot/wiki).
+Please note that less cards are supported by this version of Farebot, and this version [is unmaintained](https://github.com/codebutler). More cards and documentation is being maintained on [metrodroid fork](https://github.com/micolous/metrodroid).
 
 See also: [List of smart cards (Wikipedia)](https://en.wikipedia.org/wiki/List_of_smart_cards)
 
